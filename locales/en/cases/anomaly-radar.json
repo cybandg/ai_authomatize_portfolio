@@ -1,0 +1,74 @@
+{
+    "meta": {
+      "title": "Case 02 — Productivity Anomaly Radar | Andrey Elfimov",
+      "description": "Interactive demo of a productivity anomaly analysis service on top of a task tracker: metrics, an AI analyst, and decision-ready insights."
+    },
+    "hero": {
+      "badge": "Case 02 · Process analytics",
+      "title": "A productivity anomaly radar on top of the task tracker",
+      "lead": "'Someone seems to be slowing down' is not an argument for change. The service pulls task history from Redmine, computes speed metrics and other data per employee and team, and an AI analyst finds statistical deviations and formulates hypotheses. That's exactly how we discovered the team needed two full-time QA engineers to unload the analysts and ship releases 3-4 days faster.",
+      "m1_value": "4k+ new tasks",
+      "m1_label": "analyzed every week",
+      "m2_value": "Testing",
+      "m2_label": "had to become a separate process",
+      "m3_value": "3-4 days faster",
+      "m3_label": "release cycle"
+    },
+    "demo": {
+      "btn_run": "🔍 Find anomalies",
+      "btn_reset": "↺ Reset",
+      "hint": "Launch the weekly run: data & metrics collection → AI analysis → an insight feed in the messenger.",
+      "sum_anomalies": "Anomalies: 5",
+      "sum_teams": "Teams affected: 3",
+      "sum_solutions": "Solutions recommended: 2"
+    },
+    "info": {
+      "context_title": "🎯 Context",
+      "context_li1": "Process and team efficiency was judged 'by eye' on calls",
+      "context_li2": "Problems were noticed late: when deadlines were already missed",
+      "context_li3": "Positive anomalies (whose practices are worth sharing) went completely unnoticed",
+      "solution_title": "🛠 Solution",
+      "solution_li1": "A service on top of the Redmine API: task history, statuses, rework returns",
+      "solution_li2": "Metrics: speed, cycle time, rework rate, review load per employee and team",
+      "solution_li3": "AI analyst: detecting deviations from medians and phrasing hypotheses in plain language",
+      "effect_title": "📈 Impact",
+      "effect_li1": "Identified the need for 2 QA engineers → analysts unloaded, spec quality improved",
+      "effect_li2": "The effect of process changes became measurable (cycle time before/after)",
+      "effect_li3": "Workload decisions are made on data, not on gut feeling",
+      "note": "Names and numbers in the demo are synthetic and randomized on every run — just like the radar produces a fresh picture on each nightly run."
+    },
+    "js": {
+      "anomalyRadar": {
+        "pool": [
+          { "cls": "pos", "ic": "📈", "tag": "growth", "tx": "Maria Klitrova completed tasks 30% faster over the last 2 weeks — with no quality loss" },
+          { "cls": "neg", "ic": "⚠️", "tag": "risk", "tx": "Denis Goncharov's tasks went back for rework 4x more often over the last month" },
+          { "cls": "ins", "ic": "🧭", "tag": "decision", "tx": "Review queue: 68% of tasks wait >3 days for verification — the team needs a second full-time QA engineer" },
+          { "cls": "pos", "ic": "📈", "tag": "growth", "tx": "Olga Remizova closed 12 tasks above the median over 3 weeks — sustained growth, her approach is worth studying" },
+          { "cls": "neg", "ic": "⚠️", "tag": "risk", "tx": "Igor Velichko's cycle time for 'Bug' tasks grew 1.8x — possible overload or unclear specs" },
+          { "cls": "ins", "ic": "🧭", "tag": "decision", "tx": "After the process change, cycle time of 'Feedback' tasks dropped by 22% — the decision works" },
+          { "cls": "pos", "ic": "📈", "tag": "growth", "tx": "Anna Dorofeeva took 40% more review tasks than last month — the bottleneck is shifting" },
+          { "cls": "neg", "ic": "⚠️", "tag": "risk", "tx": "Ksenia Martynova's tasks stay 'In progress' twice as long as usual — a hidden blocker is likely" }
+        ],
+        "nodes": {
+          "apiTitle": "Redmine API",
+          "apiSub": "task history",
+          "metricsTitle": "Metrics",
+          "metricsSub": "speed · rework · SLA",
+          "aiTitle": "AI analyst",
+          "aiSub": "deviation search",
+          "reportTitle": "Radar report",
+          "reportSub": "insight feed"
+        },
+        "logReady": "Radar is idle. Press 'Find anomalies'",
+        "logNightRun": "Nightly run: requesting task history from the Redmine API…",
+        "logCollected": "Collected {tasks} tasks · {people} employees · {months}-month period",
+        "logMetrics": "Computing metrics: speed, cycle time, rework rate, review load…",
+        "logProfiles": "Medians and profiles per employee and team are built",
+        "logAiSearch": "AI analyst: searching deviations from medians (|z| > 2.0)…",
+        "logDeviations": "Found {count} significant deviations, formulating hypotheses…",
+        "logFeed": "Building the insight feed for the manager…",
+        "logInsight": "Insight #{num} [{tag}]: {text}",
+        "logDone": "Run complete: {anomalies} anomalies, {solutions} recommended decisions"
+      }
+    }
+  }

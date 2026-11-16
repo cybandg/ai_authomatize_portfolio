@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{meta.title}}</title>
+  <meta name="description" content="{{meta.description}}">
+  <link rel="canonical" href="{{canonical}}">
+{{hreflang}}
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2338bdf8'/><text x='50' y='68' font-size='46' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23041019'>AE</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{root}}assets/css/main.css">
+  <link rel="stylesheet" href="{{root}}assets/css/site-header.css">
+</head>
+<body data-root="{{root}}" data-lang="{{lang}}" data-langs="{{langs}}">
+
+  <main class="wrap">
+
+    <!-- ================= HERO ================= -->
+    <section class="hero">
+        <div class="hero-in">
+            <div class="hero-text">
+              <span class="badge h-badge">{{hero.badge}}</span>
+              <h1 class="h-title">{{hero.title}}</h1>
+              <p class="lead h-lead1">{{hero.lead1}}</p>
+              <p class="lead h-lead2">{{hero.lead2}}</p>
+              <div class="hero-cta h-cta">
+                <a class="btn" href="#cases">{{hero.cta_cases}}</a>
+                <button class="btn btn-ghost" data-contacts-open>{{hero.cta_contact}}</button>
+              </div>
+            </div>
+            <div class="avatar h-avatar">
+              <div class="avatar-in">
+                <span class="avatar-fallback">{{hero.avatar_fallback}}</span>
+                <img src="{{root}}assets/img/photo.jpg" alt="{{hero.avatar_alt}}"
+                     onerror="this.remove()">
+              </div>
+            </div>
+          </div>
+
+      <div class="stats">
+        <div class="stat" data-reveal>
+          <b>{{stats.s1_value}}</b>
+          <i>{{stats.s1_label}}</i>
+          <span>{{stats.s1_text}}</span>
+        </div>
+        <div class="stat" data-reveal>
+          <b>{{stats.s2_value}}</b>
+          <i>{{stats.s2_label}}</i>
+          <span>{{stats.s2_text}}</span>
+        </div>
+        <div class="stat" data-reveal>
+          <b>{{stats.s3_value}}</b>
+          <i>{{stats.s3_label}}</i>
+          <span>{{stats.s3_text}}</span>
+        </div>
+        <div class="stat" data-reveal>
+          <b>{{stats.s4_value}}</b>
+          <i>{{stats.s4_label}}</i>
+          <span>{{stats.s4_text}}</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CASES ================= -->
+    <section class="section" id="cases">
+      <h2>{{cases.title}}</h2>
+      <p class="sub">{{cases.sub}}</p>
+
+      <div class="case-grid">
+        <article class="case-card" data-reveal>
+          <div class="case-head">
+            <div class="case-ic">🧩</div>
+            <h3>{{cases.c1_title}}</h3>
+          </div>
+          <span class="case-metric">{{cases.c1_metric}}</span>
+          <p>{{cases.c1_text}}</p>
+          <div class="case-tags">
+            <span class="chip">VS Code Extension</span><span class="chip">MCP</span><span class="chip">n8n</span><span class="chip">{{cases.c1_tag_agent}}</span><span class="chip">JavaScript</span>
+          </div>
+          <div class="case-links">
+            <a class="btn btn-sm" href="{{page:cases/task-autogen}}">{{nav.open_demo}}</a>
+          </div>
+        </article>
+
+        <article class="case-card" data-reveal>
+          <div class="case-head">
+            <div class="case-ic">📡</div>
+            <h3>{{cases.c2_title}}</h3>
+          </div>
+          <span class="case-metric">{{cases.c2_metric}}</span>
+          <p>{{cases.c2_text}}</p>
+          <div class="case-tags">
+            <span class="chip">Redmine API</span><span class="chip">{{cases.c2_tag_metrics}}</span><span class="chip">{{cases.c2_tag_ai}}</span><span class="chip">BI</span><span class="chip">n8n</span><span class="chip">{{cases.c2_tag_analysis}}</span>
+          </div>
+          <div class="case-links">
+            <a class="btn btn-sm" href="{{page:cases/anomaly-radar}}">{{nav.open_demo}}</a>
+          </div>
+        </article>
+
+        <article class="case-card" data-reveal>
+          <div class="case-head">
+            <div class="case-ic">💬</div>
+            <h3>{{cases.c3_title}}</h3>
+          </div>
+          <span class="case-metric">{{cases.c3_metric}}</span>
+          <p>{{cases.c3_text}}</p>
+          <div class="case-tags">
+            <span class="chip">{{cases.c3_tag_integrations}}</span><span class="chip">Flutter</span><span class="chip">Mobile UX</span><span class="chip">{{cases.c3_tag_ergonomics}}</span><span class="chip">{{cases.c3_tag_comfort}}</span>
+          </div>
+          <div class="case-links">
+            <a class="btn btn-sm" href="{{page:cases/redmine-zulip}}">{{nav.open_demo}}</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= APPROACH ================= -->
+    <section class="section">
+      <h2>{{approach.title}}</h2>
+      <p class="sub">{{approach.sub}}</p>
+      <div class="info-grid">
+        <div class="info-card" data-reveal>
+          <h3>{{approach.a1_title}}</h3>
+          <ul>
+            <li>{{approach.a1_li1}}</li>
+            <li>{{approach.a1_li2}}</li>
+            <li>{{approach.a1_li3}}</li>
+          </ul>
+        </div>
+        <div class="info-card" data-reveal>
+          <h3>{{approach.a2_title}}</h3>
+          <ul>
+            <li>{{approach.a2_li1}}</li>
+            <li>{{approach.a2_li2}}</li>
+            <li>{{approach.a2_li3}}</li>
+          </ul>
+        </div>
+        <div class="info-card" data-reveal>
+          <h3>{{approach.a3_title}}</h3>
+          <ul>
+            <li>{{approach.a3_li1}}</li>
+            <li>{{approach.a3_li2}}</li>
+            <li>{{approach.a3_li3}}</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EXPERIENCE ================= -->
+    <section class="section" id="experience">
+      <h2>{{experience.title}}</h2>
+      <p class="sub">{{experience.sub}}</p>
+
+      <div class="timeline">
+        <div class="tl-item" data-reveal>
+          <h3>{{experience.e1_title}}</h3>
+          <div class="tl-meta">{{experience.e1_meta}}</div>
+          <ul>
+            <li>{{experience.e1_li1}}</li>
+            <li>{{experience.e1_li2}}</li>
+            <li>{{experience.e1_li3}}</li>
+          </ul>
+        </div>
+        <div class="tl-item" data-reveal>
+          <h3>{{experience.e2_title}}</h3>
+          <div class="tl-meta">{{experience.e2_meta}}</div>
+          <ul>
+            <li>{{experience.e2_li1}}</li>
+            <li>{{experience.e2_li2}}</li>
+            <li>{{experience.e2_li3}}</li>
+            <li>{{experience.e2_li4}}</li>
+          </ul>
+        </div>
+        <div class="tl-item" data-reveal>
+          <h3>{{experience.e3_title}}</h3>
+          <div class="tl-meta">{{experience.e3_meta}}</div>
+          <ul>
+            <li>{{experience.e3_li1}}</li>
+            <li>{{experience.e3_li2}}</li>
+            <li>{{experience.e3_li3}}</li>
+          </ul>
+        </div>
+        <div class="tl-item" data-reveal>
+          <h3>{{experience.e4_title}}</h3>
+          <div class="tl-meta">{{experience.e4_meta}}</div>
+          <ul>
+            <li>{{experience.e4_li1}}</li>
+            <li>{{experience.e4_li2}}</li>
+          </ul>
+        </div>
+        <div class="tl-item" data-reveal>
+          <h3>{{experience.e5_title}}</h3>
+          <div class="tl-meta">{{experience.e5_meta}}</div>
+          <ul>
+            <li>{{experience.e5_li1}}</li>
+            <li>{{experience.e5_li2}}</li>
+            <li>{{experience.e5_li3}}</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EDUCATION ================= -->
+    <section class="section" id="education">
+        <h2>{{education.title}}</h2>
+        <div class="edu-card" data-reveal>
+          <div class="edu-ic">🎓</div>
+          <div>
+            <b>{{education.school}}</b>
+            <span>{{education.detail}}</span>
+          </div>
+        </div>
+      </section>
+
+    <!-- ================= STACK ================= -->
+    <section class="section" id="stack">
+      <h2>{{stack.title}}</h2>
+      <div class="stack-group" data-reveal>
+        <h3>{{stack.g1_title}}</h3>
+        <div class="stack">
+          <span class="chip">Flutter / Dart</span><span class="chip">Swift</span><span class="chip">Kotlin</span><span class="chip">C++</span>
+          <span class="chip">JavaScript · Node.js / Express</span><span class="chip">Unity · Photon Quantum</span><span class="chip">SQL · PostgreSQL</span>
+        </div>
+      </div>
+
+      <div class="stack-group" data-reveal>
+        <h3>{{stack.g2_title}}</h3>
+        <div class="stack">
+          <span class="chip">{{stack.skill_bpm}}</span><span class="chip">{{stack.skill_specs}}</span><span class="chip">UML</span>
+          <span class="chip">{{stack.skill_ai}}</span><span class="chip">{{stack.skill_automation}}</span>
+          <span class="chip">{{stack.skill_metrics}}</span><span class="chip">{{stack.skill_lead}}</span>
+          <span class="chip">{{stack.skill_english}}</span>
+        </div>
+      </div>
+
+      <div class="stack-group" data-reveal>
+        <h3>{{stack.g3_title}}</h3>
+        <div class="stack">
+          <span class="chip">VS Code API &amp; extensions</span><span class="chip">n8n</span><span class="chip">Redmine API</span><span class="chip">Zulip API</span>
+          <span class="chip">Git · GitLab</span><span class="chip">Mixpanel · Sentry</span><span class="chip">Postman</span><span class="chip">Tesseract OCR</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACTS ================= -->
+    <section class="section" id="contacts">
+      <h2>{{contacts.title}}</h2>
+      <p class="sub">{{contacts.sub}}</p>
+      <div class="contact-list" id="contactList" data-reveal></div>
+    </section>
+
+  </main>
+
+  <script type="application/json" id="i18n-data">{{i18n}}</script>
+  <script src="{{root}}assets/js/common.js"></script>
+</body>
+</html>

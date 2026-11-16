@@ -1,0 +1,24 @@
+{
+    "nav": {
+      "brand": "Andrey Elfimov",
+      "back": "← Portfolio",
+      "demo": "Demo",
+      "open_demo": "Open demo"
+    },
+    "js": {
+      "common": {
+        "brand": "Andrey Elfimov",
+        "brandSub": "AI engineer · process automation",
+        "navCases": "Cases",
+        "navExperience": "Experience",
+        "navStack": "Stack",
+        "navContact": "Contact",
+        "footerTagline": "AI engineer for business process automation",
+        "widgetTitle": "How to reach me",
+        "widgetNote": "⧉ — copy contact to clipboard · ↗ — open mail, messenger or page",
+        "copied": "Copied: ",
+        "copyTitle": "Copy",
+        "openTitle": "Open"
+      }
+    }
+  }

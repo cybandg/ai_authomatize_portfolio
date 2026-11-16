@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{meta.title}}</title>
+  <meta name="description" content="{{meta.description}}">
+  <link rel="canonical" href="{{canonical}}">
+{{hreflang}}
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2338bdf8'/><text x='50' y='68' font-size='46' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23041019'>AE</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{root}}assets/css/main.css">
+  <link rel="stylesheet" href="{{root}}assets/css/site-header.css">
+</head>
+<body data-root="{{root}}" data-lang="{{lang}}" data-langs="{{langs}}">
+
+  <main class="wrap">
+
+    <nav class="tabs">
+      <a class="tab" href="{{page:index}}">{{nav.back}}</a>
+      <a class="tab active" href="{{page:cases/redmine-zulip}}">{{nav.demo}}</a>
+    </nav>
+
+    <section class="case-hero">
+      <span class="badge">{{hero.badge}}</span>
+      <h1>{{hero.title}}</h1>
+      <p class="lead">{{hero.lead}}</p>
+      <div class="metrics">
+        <div class="metric"><b>{{hero.m1_value}}</b><span>{{hero.m1_label}}</span></div>
+        <div class="metric"><b>{{hero.m2_value}}</b><span>{{hero.m2_label}}</span></div>
+        <div class="metric"><b>{{hero.m3_value}}</b><span>{{hero.m3_label}}</span></div>
+      </div>
+    </section>
+
+    <section class="demo-panel" id="demoWrap">
+      <div class="demo-controls">
+        <button class="btn" id="btnCompare">{{demo.btn_compare}}</button>
+        <button class="btn btn-ghost" id="btnReset">{{demo.btn_reset}}</button>
+        <span class="demo-hint">{{demo.hint}}</span>
+      </div>
+
+      <div class="duo">
+
+        <!-- ========== BEFORE ========== -->
+        <div class="duo-col" data-reveal>
+          <div class="duo-title bad">{{before.title}}</div>
+          <div class="phone" id="phoneOld">
+            <div class="p-status"><span>13:34</span><span>📶 🔋 54%</span></div>
+            <div class="p-head">{{chat.channel}} <small>{{chat.topic}}</small></div>
+            <div class="chat">
+              <div class="msg">
+                <div class="msg-head"><span class="ava">{{people.pavel_ava}}</span><b>{{people.pavel}}</b><time>13:34</time></div>
+                <div class="bubble">
+                  <div class="quote-bar"></div>
+                  <div style="min-width:0">
+                    <div class="q-row">
+                      <span class="mention">{{people.pavel}}</span>
+                      <button class="go-link" id="oldGo">{{before.go_btn}}</button>
+                    </div>
+                    <a class="rm-raw" id="oldLink" href="https://redmine.corp/issues/285664">https://redmine.corp/issues/285664</a>
+                    <p>{{chat.msg_request}}</p>
+                  </div>
+                </div>
+              </div>
+              <div class="msg mine">
+                <div class="msg-head"><span class="ava">{{people.andrey_ava}}</span><b>{{people.andrey}}</b><time>13:41</time></div>
+                <div class="bubble solo">
+                  <p>{{before.msg_reply}}</p>
+                </div>
+              </div>
+              <div class="msg">
+                <div class="msg-head"><span class="ava">{{people.pavel_ava}}</span><b>{{people.pavel}}</b><time>13:43</time></div>
+                <div class="bubble solo">
+                  <p>{{before.msg_complaint}}</p>
+                </div>
+              </div>
+              <div class="tap-hint" id="hintOld">{{before.tap_hint}}</div>
+            </div>
+
+            <div class="rm-overlay" id="rmOverlay">
+              <div class="time-badge bad" id="timeOld">0.0s</div>
+              <div class="rm-load" id="rmLoad">
+                <div class="spinner"></div>
+                <div class="rm-load-title">{{redmine.load_title}}</div>
+                <ul class="rm-load-log" id="rmLoadLog"></ul>
+              </div>
+              <div class="rm-page" id="rmPage" style="display:none;flex-direction:column;flex:1;min-height:0">
+                <div class="rm-browserbar">🔒 redmine.corp/issues/285664 &nbsp;⟳</div>
+                <div class="rm-body">
+                  <h1>{{redmine.issue_title}}</h1>
+                  <table class="rm-table">
+                    <tr><td>{{redmine.f_status}}</td><td>{{redmine.v_status}}</td></tr>
+                    <tr><td>{{redmine.f_priority}}</td><td>{{redmine.v_priority}}</td></tr>
+                    <tr><td>{{redmine.f_assignee}}</td><td>{{people.andrey}}</td></tr>
+                    <tr><td>{{redmine.f_owner}}</td><td>{{people.pavel}}</td></tr>
+                  </table>
+                  <p class="rm-desc">{{redmine.desc}}</p>
+                  <a href="#" onclick="return false">{{redmine.history}}</a> | <a href="#" onclick="return false">{{redmine.attachments}}</a>
+                  <br>
+                  <button class="rm-back" id="rmBack">{{redmine.back_btn}}</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="duo-note">{{before.note}}</div>
+        </div>
+
+        <!-- ========== AFTER ========== -->
+        <div class="duo-col" data-reveal>
+          <div class="duo-title good">{{after.title}}</div>
+          <div class="phone" id="phoneNew">
+            <div class="p-status"><span>13:34</span><span>📶 🔋 54%</span></div>
+            <div class="p-head">{{chat.channel}} <small>{{chat.topic}}</small></div>
+            <div class="chat">
+              <div class="msg">
+                <div class="msg-head"><span class="ava">{{people.pavel_ava}}</span><b>{{people.pavel}}</b><time>13:34</time></div>
+                <div class="bubble">
+                  <div class="quote-bar"></div>
+                  <div style="min-width:0">
+                    <div class="q-row">
+                      <span class="mention">{{people.pavel}}</span>
+                    </div>
+                    <button class="rm-chip new" id="newChip">{{after.chip}}</button>
+                    <p>{{chat.msg_request}}</p>
+                  </div>
+                </div>
+              </div>
+              <div class="msg mine">
+                <div class="msg-head"><span class="ava">{{people.andrey_ava}}</span><b>{{people.andrey}}</b><time>13:41</time></div>
+                <div class="bubble solo">
+                  <p>{{after.msg_reply}}</p>
+                </div>
+              </div>
+              <div class="msg">
+                <div class="msg-head"><span class="ava">{{people.pavel_ava}}</span><b>{{people.pavel}}</b><time>13:42</time></div>
+                <div class="bubble solo">
+                  <p>{{after.msg_pavel2}}</p>
+                </div>
+              </div>
+              <div class="msg">
+                <div class="msg-head"><span class="ava">{{people.nina_ava}}</span><b>{{people.nina}}</b><time>13:47</time></div>
+                <div class="bubble solo">
+                  <p>{{after.msg_nina}}</p>
+                </div>
+              </div>
+              <div class="tap-hint" id="hintNew">{{after.tap_hint}}</div>
+            </div>
+
+            <div class="sheet" id="sheet">
+              <div class="time-badge good" id="timeNew">—</div>
+              <div class="sheet-head"><button id="sheetClose" aria-label="{{sheet.close_aria}}">←</button> {{sheet.head}}</div>
+              <div class="sheet-body">
+                <h3>{{sheet.title}}</h3>
+                <div class="badge-row">
+                  <span class="b green">{{sheet.b_status}}</span>
+                  <span class="b orange">{{sheet.b_priority}}</span>
+                  <span class="b gray">Mobile-bug</span>
+                </div>
+                <div class="badge-row">
+                  <span class="b gray">👤 {{sheet.b_assignee}}: {{people.andrey}}</span>
+                  <span class="b gray">🧑💼 {{sheet.b_owner}}: {{people.pavel}}</span>
+                </div>
+                <div class="s-card">
+                  <b>{{sheet.desc_title}}</b>
+                  <p>{{sheet.desc}}</p>
+                </div>
+                <div class="s-card">
+                  <b>{{sheet.att_title}}</b>
+                  <div class="att"><span class="f-ic">🎬</span><span>rotation_repro_2026-11-09.mp4<small>2.2 MB · video/mp4</small></span></div>
+                </div>
+                <div class="s-card">
+                  <b>{{sheet.cm_title}}</b>
+                  <div class="cm"><b>{{people.andrey}}</b><time>09.11.2026 17:21</time>
+                    <p>{{sheet.cm_text}}</p>
+                  </div>
+                </div>
+                <div class="s-input"><span>📎 {{sheet.input}}</span><span>➤</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="duo-note">{{after.note}}</div>
+        </div>
+      </div>
+
+      <div class="compare" id="compare" data-reveal>
+        <div class="cmp bad"><span>{{compare.bad_label}}</span><span class="track"><i style="--w:96%"></i></span><b>{{compare.bad_value}}</b></div>
+        <div class="cmp good"><span>{{compare.good_label}}</span><span class="track"><i style="--w:8%"></i></span><b>{{compare.good_value}}</b></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="info-grid">
+        <div class="info-card" data-reveal>
+          <h3>{{info.context_title}}</h3>
+          <ul>
+            <li>{{info.context_li1}}</li>
+            <li>{{info.context_li2}}</li>
+            <li>{{info.context_li3}}</li>
+          </ul>
+        </div>
+        <div class="info-card" data-reveal>
+          <h3>{{info.solution_title}}</h3>
+          <ul>
+            <li>{{info.solution_li1}}</li>
+            <li>{{info.solution_li2}}</li>
+            <li>{{info.solution_li3}}</li>
+          </ul>
+        </div>
+        <div class="info-card" data-reveal>
+          <h3>{{info.effect_title}}</h3>
+          <ul>
+            <li>{{info.effect_li1}}</li>
+            <li>{{info.effect_li2}}</li>
+            <li>{{info.effect_li3}}</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note-strip">{{info.note}}</div>
+    </section>
+
+  </main>
+
+  <script type="application/json" id="i18n-data">{{i18n}}</script>
+  <script src="{{root}}assets/js/common.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      // Localized strings: common.js exposes window.I18N from #i18n-data
+      var J = (window.I18N && window.I18N.redmineZulip) || {};
+      var L = J.load || {};
+
+      // ---------- BEFORE phone: slow web redmine ----------
+      var phoneOld = document.getElementById('phoneOld');
+      var rmOverlay = document.getElementById('rmOverlay');
+      var rmLoad = document.getElementById('rmLoad');
+      var rmLoadLog = document.getElementById('rmLoadLog');
+      var rmPage = document.getElementById('rmPage');
+      var timeOld = document.getElementById('timeOld');
+      var oldTimerId = null, oldStart = 0, oldOpen = false;
+
+      function startOldTimer() {
+        oldStart = performance.now();
+        timeOld.textContent = '0.0s';
+        oldTimerId = setInterval(function () {
+          timeOld.textContent = ((performance.now() - oldStart) / 1000).toFixed(1) + 's';
+        }, 100);
+      }
+      function stopOldTimer(suffix) {
+        if (oldTimerId) { clearInterval(oldTimerId); oldTimerId = null; }
+        timeOld.textContent = ((performance.now() - oldStart) / 1000).toFixed(1) + 's' + (suffix || '');
+      }
+      function addLoadLine(tx) {
+        var li = document.createElement('li');
+        li.textContent = tx;
+        rmLoadLog.appendChild(li);
+      }
+
+      async function openOld() {
+        if (oldOpen) { return; }
+        oldOpen = true;
+        phoneOld.classList.add('touched');
+        rmOverlay.classList.add('open');
+        rmLoad.style.display = '';
+        rmPage.style.display = 'none';      // issue hidden while loading
+        rmLoadLog.innerHTML = '';
+        startOldTimer();
+        addLoadLine('GET /issues/285664');  // technical literal, same in all locales
+        await sleep(900);  addLoadLine(L.sso);
+        await sleep(1000); addLoadLine(L.project);
+        await sleep(1000); addLoadLine(L.render);
+        await sleep(1000); addLoadLine(L.attachments);
+        await sleep(800);
+        rmLoad.style.display = 'none';      // spinner and logs disappear
+        rmPage.style.display = 'flex';      // issue page appears only after loading
+        stopOldTimer(' ' + (L.timerSuffix || ''));
+        oldOpen = false;
+      }
+
+      function closeOld() {
+        rmOverlay.classList.remove('open');
+        if (oldTimerId) { clearInterval(oldTimerId); oldTimerId = null; }
+        timeOld.textContent = '0.0s';
+        rmPage.style.display = 'none';
+        rmLoad.style.display = '';
+        rmLoadLog.innerHTML = '';
+        oldOpen = false;
+      }
+      document.getElementById('oldLink').addEventListener('click', function (e) { e.preventDefault(); openOld(); });
+      document.getElementById('oldGo').addEventListener('click', openOld);
+      document.getElementById('rmBack').addEventListener('click', closeOld);
+
+      // ---------- AFTER phone: bottom sheet ----------
+      var phoneNew = document.getElementById('phoneNew');
+      var sheet = document.getElementById('sheet');
+      var timeNew = document.getElementById('timeNew');
+      var newTimerId = null;
+
+      function openNew() {
+        phoneNew.classList.add('touched');
+        sheet.classList.add('open');
+        timeNew.textContent = '0.0s';
+        var start = performance.now();
+        if (newTimerId) { clearInterval(newTimerId); }
+        newTimerId = setInterval(function () {
+          var v = (performance.now() - start) / 1000;
+          if (v >= 0.4) { timeNew.textContent = '0.4s'; clearInterval(newTimerId); newTimerId = null; }
+          else { timeNew.textContent = v.toFixed(1) + 's'; }
+        }, 50);
+      }
+      function closeNew() {
+        sheet.classList.remove('open');
+        if (newTimerId) { clearInterval(newTimerId); newTimerId = null; }
+        timeNew.textContent = '—';
+      }
+
+      document.getElementById('newChip').addEventListener('click', openNew);
+      document.getElementById('sheetClose').addEventListener('click', closeNew);
+
+      // ---------- controls ----------
+      var comparing = false;
+      document.getElementById('btnCompare').addEventListener('click', async function () {
+        if (comparing) { return; }
+        comparing = true;
+        resetAll();
+        await sleep(250);
+        openOld();
+        await sleep(1500);
+        openNew();
+        await sleep(3800);
+        comparing = false;
+      });
+
+      function resetAll() {
+        closeOld();
+        closeNew();
+        phoneOld.classList.remove('touched');
+        phoneNew.classList.remove('touched');
+      }
+      document.getElementById('btnReset').addEventListener('click', resetAll);
+
+      console.log('[case-03] demo page ready, lang: ' + (window.SITE_LANG || '?'));
+    })();
+  </script>
+</body>
+</html>

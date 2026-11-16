@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{meta.title}}</title>
+  <meta name="description" content="{{meta.description}}">
+  <link rel="canonical" href="{{canonical}}">
+{{hreflang}}
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2338bdf8'/><text x='50' y='68' font-size='46' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23041019'>AE</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{root}}assets/css/main.css">
+  <link rel="stylesheet" href="{{root}}assets/css/site-header.css">
+</head>
+<body data-root="{{root}}" data-lang="{{lang}}" data-langs="{{langs}}">
+
+  <main class="wrap">
+
+    <nav class="tabs">
+      <a class="tab" href="{{page:index}}">{{nav.back}}</a>
+      <a class="tab active" href="{{page:cases/anomaly-radar}}">{{nav.demo}}</a>
+    </nav>
+
+    <section class="case-hero">
+      <span class="badge violet">{{hero.badge}}</span>
+      <h1>{{hero.title}}</h1>
+      <p class="lead">{{hero.lead}}</p>
+      <div class="metrics">
+        <div class="metric"><b>{{hero.m1_value}}</b><span>{{hero.m1_label}}</span></div>
+        <div class="metric"><b>{{hero.m2_value}}</b><span>{{hero.m2_label}}</span></div>
+        <div class="metric"><b>{{hero.m3_value}}</b><span>{{hero.m3_label}}</span></div>
+      </div>
+    </section>
+
+    <section class="demo-panel" id="demoWrap">
+      <div class="demo-controls">
+        <button class="btn" id="btnRun">{{demo.btn_run}}</button>
+        <button class="btn btn-ghost" id="btnReset">{{demo.btn_reset}}</button>
+        <span class="demo-hint">{{demo.hint}}</span>
+      </div>
+
+      <div id="flow"></div>
+
+      <div class="feed" id="feed"></div>
+      <div class="feed-sum" id="feedSum" style="display:none">
+        <span class="chip">{{demo.sum_anomalies}}</span>
+        <span class="chip">{{demo.sum_teams}}</span>
+        <span class="chip">{{demo.sum_solutions}}</span>
+      </div>
+
+      <div class="flowlog" id="flowlog"></div>
+    </section>
+
+    <section class="section">
+      <div class="info-grid">
+        <div class="info-card" data-reveal>
+          <h3>{{info.context_title}}</h3>
+          <ul>
+            <li>{{info.context_li1}}</li>
+            <li>{{info.context_li2}}</li>
+            <li>{{info.context_li3}}</li>
+          </ul>
+        </div>
+        <div class="info-card" data-reveal>
+          <h3>{{info.solution_title}}</h3>
+          <ul>
+            <li>{{info.solution_li1}}</li>
+            <li>{{info.solution_li2}}</li>
+            <li>{{info.solution_li3}}</li>
+          </ul>
+        </div>
+        <div class="info-card" data-reveal>
+          <h3>{{info.effect_title}}</h3>
+          <ul>
+            <li>{{info.effect_li1}}</li>
+            <li>{{info.effect_li2}}</li>
+            <li>{{info.effect_li3}}</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note-strip">{{info.note}}</div>
+    </section>
+
+  </main>
+
+  <script type="application/json" id="i18n-data">{{i18n}}</script>
+  <script src="{{root}}assets/js/common.js"></script>
+  <script src="{{root}}assets/js/flowkit.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      // Localized strings: common.js exposes window.I18N from #i18n-data
+      var J = (window.I18N && window.I18N.anomalyRadar) || {};
+
+      // fmt: replace {name} placeholders in a localized string
+      function fmt(str, params) {
+        return String(str || '').replace(/\{(\w+)\}/g, function (m, k) {
+          return (params && params[k] !== undefined) ? params[k] : m;
+        });
+      }
+
+      // Synthetic insight pool: 5 of 8 are picked randomly on each run.
+      // cls/ic are language-independent; tag/tx come from the dictionary.
+      var POOL = J.pool || [];
+      var N = J.nodes || {};
+
+      var flow = FlowKit.mount(document.getElementById('flow'), {
+        log: '#flowlog',
+        nodes: [
+          { id: 'api',     icon: '🗄', title: N.apiTitle,     sub: N.apiSub,     x: 11, y: 50 },
+          { id: 'metrics', icon: '🧮', title: N.metricsTitle, sub: N.metricsSub, x: 37, y: 50 },
+          { id: 'ai',      icon: '🧠', title: N.aiTitle,      sub: N.aiSub,      x: 63, y: 50 },
+          { id: 'report',  icon: '📡', title: N.reportTitle,  sub: N.reportSub,  x: 88, y: 50 }
+        ],
+        edges: [['api', 'metrics'], ['metrics', 'ai'], ['ai', 'report']],
+        mobileOrder: ['api', 'metrics', 'ai', 'report']
+      });
+
+      var btnRun = document.getElementById('btnRun');
+      var btnReset = document.getElementById('btnReset');
+      var feed = document.getElementById('feed');
+      var feedSum = document.getElementById('feedSum');
+      var running = false;
+
+      function shuffle(arr) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+
+      function clearOutputs() {
+        feed.innerHTML = '';
+        feedSum.style.display = 'none';
+      }
+
+      function hardReset() {
+        flow.reset();
+        clearOutputs();
+        flow.log(J.logReady, 'info');
+      }
+
+      async function run() {
+        if (running || !POOL.length) { return; }
+        running = true;
+        btnRun.disabled = true;
+        btnReset.disabled = true;
+        flow.reset();
+        clearOutputs();
+
+        flow.setNode('api', 'active');
+        flow.log(J.logNightRun, 'info');
+        await sleep(900);
+        flow.log(fmt(J.logCollected, { tasks: '4 812', people: 36, months: 6 }), 'success');
+        flow.setNode('api', 'done');
+
+        await flow.runEdge('api', 'metrics', 950);
+        flow.setNode('metrics', 'active');
+        flow.log(J.logMetrics, 'info');
+        await sleep(1100);
+        flow.log(J.logProfiles, 'success');
+        flow.setNode('metrics', 'done');
+
+        await flow.runEdge('metrics', 'ai', 950);
+        flow.setNode('ai', 'active');
+        flow.log(J.logAiSearch, 'info');
+        await sleep(1200);
+        flow.log(fmt(J.logDeviations, { count: 5 }), 'warn');
+        await sleep(800);
+        flow.setNode('ai', 'done');
+
+        await flow.runEdge('ai', 'report', 950);
+        flow.setNode('report', 'active');
+        flow.log(J.logFeed, 'info');
+
+        var picks = shuffle(POOL).slice(0, 5);
+        for (var i = 0; i < picks.length; i++) {
+          await sleep(420);
+          var s = picks[i];
+          var card = document.createElement('div');
+          card.className = 'insight ' + s.cls;
+          card.innerHTML = '<span class="i-ic">' + s.ic + '</span><div>' + s.tx + '</div><b class="i-tag">' + s.tag + '</b>';
+          feed.appendChild(card);
+          flow.log(fmt(J.logInsight, { num: i + 1, tag: s.tag, text: s.tx }),
+            s.cls === 'pos' ? 'success' : (s.cls === 'neg' ? 'warn' : 'info'));
+        }
+
+        await sleep(350);
+        flow.setNode('report', 'done');
+        feedSum.style.display = 'flex';
+        confettiBurst(document.getElementById('demoWrap'), 50);
+        flow.log(fmt(J.logDone, { anomalies: 5, solutions: 2 }), 'success');
+
+        running = false;
+        btnRun.disabled = false;
+        btnReset.disabled = false;
+      }
+
+      btnRun.addEventListener('click', run);
+      btnReset.addEventListener('click', function () {
+        if (running) { return; }
+        hardReset();
+      });
+
+      hardReset();
+      console.log('[case-02] demo page ready, lang: ' + (window.SITE_LANG || '?'));
+    })();
+  </script>
+</body>
+</html>

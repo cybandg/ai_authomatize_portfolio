@@ -1,0 +1,113 @@
+{
+    "meta": {
+      "title": "Case 03 — Redmine → Zulip: tasks inside the chat | Andrey Elfimov",
+      "description": "Interactive demo of a Redmine–Zulip integration: 'raw link to a slow web UI' vs 'a task card with a bottom sheet inside the chat'."
+    },
+    "hero": {
+      "badge": "Case 03 · Integrations & communication",
+      "title": "Redmine → Zulip: the task lives where it's discussed",
+      "lead": "The team discusses tasks in the corporate messenger, but the data lives in Redmine. That used to mean a raw link → a slow web UI → a lost discussion thread. The integration renders the task as a card right in the chat: one tap, and a bottom sheet with the full description, assignee, attachments, and comments appears in a fraction of a second — without leaving the thread.",
+      "m1_value": "0.4 s",
+      "m1_label": "to access task data from the chat",
+      "m2_value": "5+ s",
+      "m2_label": "web Redmine load + context switch",
+      "m3_value": "1 thread",
+      "m3_label": "discussion and task data together"
+    },
+    "demo": {
+      "btn_compare": "▶ Show comparison",
+      "btn_reset": "↺ Reset",
+      "hint": "Or click yourself: on the left — the raw task link, on the right — the card in the chat."
+    },
+    "people": {
+      "pavel": "Pavel Streltsov",
+      "pavel_ava": "PS",
+      "andrey": "Andrey Elfimov",
+      "andrey_ava": "AE",
+      "nina": "Nina Raeva",
+      "nina_ava": "NR"
+    },
+    "chat": {
+      "channel": "Orkestr · Mobile",
+      "topic": "#tablet-bugs",
+      "msg_request": "@Andrey Elfimov can you fix the period filter reset on the tablet within this task? Reproduces consistently"
+    },
+    "before": {
+      "title": "Before · raw link to web Redmine",
+      "go_btn": "Open",
+      "msg_reply": "On it, will look today. The tracker link takes forever to load, as always 🙂",
+      "msg_complaint": "Yeah… by the time it opens you've lost the thread of the discussion and have to get back into it all over again(",
+      "tap_hint": "👆 click the link — the old way",
+      "note": "≈5 s of loading, authentication, and context switching — every time, for every link"
+    },
+    "after": {
+      "title": "After · a card inside the chat",
+      "chip": "✅ #285664 Tablet. Summaries. Period fil…",
+      "msg_reply": "Got it! Opened the description and the video right from the card — not a single Redmine page load 👌",
+      "msg_pavel2": "Now that's convenient: statuses and attachments right in the thread, no jumping anywhere",
+      "msg_nina": "+1. I stopped losing context between the chat and the tracker — the discussion and the task are finally together",
+      "tap_hint": "👆 tap the task card",
+      "note": "0.4 s — full task data without leaving the discussion"
+    },
+    "redmine": {
+      "load_title": "Opening the Redmine web version…",
+      "issue_title": "#285664: Orkestr Mobile. Tablet. Summaries. Period filter resets after screen rotation",
+      "f_status": "Status",
+      "v_status": "Resolved",
+      "f_priority": "Priority",
+      "v_priority": "Urgent",
+      "f_assignee": "Assignee",
+      "f_owner": "Owner",
+      "desc": "'Summaries' section, 'By quarters' tab. When the tablet rotates, the period filter resets to 'year' and the data is recalculated incorrectly (see attachment). Reproduces on Android 14+…",
+      "history": "History (3)",
+      "attachments": "Attachments (1)",
+      "back_btn": "← Back to chat (and lose the thread)"
+    },
+    "sheet": {
+      "close_aria": "Close",
+      "head": "Task #285664",
+      "title": "Orkestr Mobile. Tablet. Summaries. Period filter resets after screen rotation",
+      "b_status": "✅ Resolved",
+      "b_priority": "🚩 Urgent",
+      "b_assignee": "Assignee",
+      "b_owner": "Owner",
+      "desc_title": "Description",
+      "desc": "'Summaries' section, 'By quarters' tab. When the tablet rotates, the period filter resets to 'year' and the data is recalculated incorrectly. Reproduces on Android 14+ (see attachment).",
+      "att_title": "Attachments",
+      "cm_title": "Comments",
+      "cm_text": "Status changed from 'In progress' to 'Resolved'",
+      "input": "Add a comment"
+    },
+    "compare": {
+      "bad_label": "Data access path: web Redmine",
+      "bad_value": "5.0 s+",
+      "good_label": "Bottom sheet inside the chat",
+      "good_value": "0.4 s"
+    },
+    "info": {
+      "context_title": "🎯 Context",
+      "context_li1": "Task discussions happened in Zulip, the data lived in Redmine",
+      "context_li2": "Every link = web UI/browser load, authentication, losing focus and the thread",
+      "context_li3": "Constant distractions to check statuses and other details",
+      "solution_title": "🛠 Solution",
+      "solution_li1": "A custom Dart plugin for Redmine",
+      "solution_li2": "Flutter client: tapping the card opens a bottom sheet with details (statuses, assignee, attachments, comments)",
+      "solution_li3": "Flutter client: a dedicated Redmine page inside the app/site, so no jumping between browser tabs and apps",
+      "effect_title": "📈 Impact",
+      "effect_li1": "Task data appears in 0.4 s (practically instant)",
+      "effect_li2": "The discussion and the task context live in one thread",
+      "effect_li3": "Statuses in the chat are always current and clear (no need to open every task separately)",
+      "note": "The chat and card mockups are styled after the real interfaces but don't copy them exactly; names, projects, and task numbers are synthetic. Real screenshots of the solution are available on request."
+    },
+    "js": {
+      "redmineZulip": {
+        "load": {
+          "sso": "SSO authentication...",
+          "project": "Loading project settings...",
+          "render": "Rendering issue and history...",
+          "attachments": "Fetching attachments...",
+          "timerSuffix": "+ context switch"
+        }
+      }
+    }
+  }

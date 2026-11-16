@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case 02 — Productivity Anomaly Radar | Andrey Elfimov</title>
+  <meta name="description" content="Interactive demo of a productivity anomaly analysis service on top of a task tracker: metrics, an AI analyst, and decision-ready insights.">
+  <link rel="canonical" href="https://cybandg.github.io/ai_authomatize_portfolio/en/cases/anomaly-radar/">
+  <link rel="alternate" hreflang="en" href="https://cybandg.github.io/ai_authomatize_portfolio/en/cases/anomaly-radar/">
+  <link rel="alternate" hreflang="ru" href="https://cybandg.github.io/ai_authomatize_portfolio/ru/cases/anomaly-radar/">
+  <link rel="alternate" hreflang="x-default" href="https://cybandg.github.io/ai_authomatize_portfolio/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2338bdf8'/><text x='50' y='68' font-size='46' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23041019'>AE</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css">
+  <link rel="stylesheet" href="../../../assets/css/site-header.css">
+</head>
+<body data-root="../../../" data-lang="en" data-langs="[&quot;en&quot;,&quot;ru&quot;]">
+
+  <main class="wrap">
+
+    <nav class="tabs">
+      <a class="tab" href="../../../en/">← Portfolio</a>
+      <a class="tab active" href="../../../en/cases/anomaly-radar/">Demo</a>
+    </nav>
+
+    <section class="case-hero">
+      <span class="badge violet">Case 02 · Process analytics</span>
+      <h1>A productivity anomaly radar on top of the task tracker</h1>
+      <p class="lead">'Someone seems to be slowing down' is not an argument for change. The service pulls task history from Redmine, computes speed metrics and other data per employee and team, and an AI analyst finds statistical deviations and formulates hypotheses. That's exactly how we discovered the team needed two full-time QA engineers to unload the analysts and ship releases 3-4 days faster.</p>
+      <div class="metrics">
+        <div class="metric"><b>4k+ new tasks</b><span>analyzed every week</span></div>
+        <div class="metric"><b>Testing</b><span>had to become a separate process</span></div>
+        <div class="metric"><b>3-4 days faster</b><span>release cycle</span></div>
+      </div>
+    </section>
+
+    <section class="demo-panel" id="demoWrap">
+      <div class="demo-controls">
+        <button class="btn" id="btnRun">🔍 Find anomalies</button>
+        <button class="btn btn-ghost" id="btnReset">↺ Reset</button>
+        <span class="demo-hint">Launch the weekly run: data & metrics collection → AI analysis → an insight feed in the messenger.</span>
+      </div>
+
+      <div id="flow"></div>
+
+      <div class="feed" id="feed"></div>
+      <div class="feed-sum" id="feedSum" style="display:none">
+        <span class="chip">Anomalies: 5</span>
+        <span class="chip">Teams affected: 3</span>
+        <span class="chip">Solutions recommended: 2</span>
+      </div>
+
+      <div class="flowlog" id="flowlog"></div>
+    </section>
+
+    <section class="section">
+      <div class="info-grid">
+        <div class="info-card" data-reveal>
+          <h3>🎯 Context</h3>
+          <ul>
+            <li>Process and team efficiency was judged 'by eye' on calls</li>
+            <li>Problems were noticed late: when deadlines were already missed</li>
+            <li>Positive anomalies (whose practices are worth sharing) went completely unnoticed</li>
+          </ul>
+        </div>
+        <div class="info-card" data-reveal>
+          <h3>🛠 Solution</h3>
+          <ul>
+            <li>A service on top of the Redmine API: task history, statuses, rework returns</li>
+            <li>Metrics: speed, cycle time, rework rate, review load per employee and team</li>
+            <li>AI analyst: detecting deviations from medians and phrasing hypotheses in plain language</li>
+          </ul>
+        </div>
+        <div class="info-card" data-reveal>
+          <h3>📈 Impact</h3>
+          <ul>
+            <li>Identified the need for 2 QA engineers → analysts unloaded, spec quality improved</li>
+            <li>The effect of process changes became measurable (cycle time before/after)</li>
+            <li>Workload decisions are made on data, not on gut feeling</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note-strip">Names and numbers in the demo are synthetic and randomized on every run — just like the radar produces a fresh picture on each nightly run.</div>
+    </section>
+
+  </main>
+
+  <script type="application/json" id="i18n-data">{"common":{"brand":"Andrey Elfimov","brandSub":"AI engineer · process automation","navCases":"Cases","navExperience":"Experience","navStack":"Stack","navContact":"Contact","footerTagline":"AI engineer for business process automation","widgetTitle":"How to reach me","widgetNote":"⧉ — copy contact to clipboard · ↗ — open mail, messenger or page","copied":"Copied: ","copyTitle":"Copy","openTitle":"Open"},"anomalyRadar":{"pool":[{"cls":"pos","ic":"📈","tag":"growth","tx":"Maria Klitrova completed tasks 30% faster over the last 2 weeks — with no quality loss"},{"cls":"neg","ic":"⚠️","tag":"risk","tx":"Denis Goncharov's tasks went back for rework 4x more often over the last month"},{"cls":"ins","ic":"🧭","tag":"decision","tx":"Review queue: 68% of tasks wait >3 days for verification — the team needs a second full-time QA engineer"},{"cls":"pos","ic":"📈","tag":"growth","tx":"Olga Remizova closed 12 tasks above the median over 3 weeks — sustained growth, her approach is worth studying"},{"cls":"neg","ic":"⚠️","tag":"risk","tx":"Igor Velichko's cycle time for 'Bug' tasks grew 1.8x — possible overload or unclear specs"},{"cls":"ins","ic":"🧭","tag":"decision","tx":"After the process change, cycle time of 'Feedback' tasks dropped by 22% — the decision works"},{"cls":"pos","ic":"📈","tag":"growth","tx":"Anna Dorofeeva took 40% more review tasks than last month — the bottleneck is shifting"},{"cls":"neg","ic":"⚠️","tag":"risk","tx":"Ksenia Martynova's tasks stay 'In progress' twice as long as usual — a hidden blocker is likely"}],"nodes":{"apiTitle":"Redmine API","apiSub":"task history","metricsTitle":"Metrics","metricsSub":"speed · rework · SLA","aiTitle":"AI analyst","aiSub":"deviation search","reportTitle":"Radar report","reportSub":"insight feed"},"logReady":"Radar is idle. Press 'Find anomalies'","logNightRun":"Nightly run: requesting task history from the Redmine API…","logCollected":"Collected {tasks} tasks · {people} employees · {months}-month period","logMetrics":"Computing metrics: speed, cycle time, rework rate, review load…","logProfiles":"Medians and profiles per employee and team are built","logAiSearch":"AI analyst: searching deviations from medians (|z| > 2.0)…","logDeviations":"Found {count} significant deviations, formulating hypotheses…","logFeed":"Building the insight feed for the manager…","logInsight":"Insight #{num} [{tag}]: {text}","logDone":"Run complete: {anomalies} anomalies, {solutions} recommended decisions"}}</script>
+  <script src="../../../assets/js/common.js"></script>
+  <script src="../../../assets/js/flowkit.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      // Localized strings: common.js exposes window.I18N from #i18n-data
+      var J = (window.I18N && window.I18N.anomalyRadar) || {};
+
+      // fmt: replace {name} placeholders in a localized string
+      function fmt(str, params) {
+        return String(str || '').replace(/\{(\w+)\}/g, function (m, k) {
+          return (params && params[k] !== undefined) ? params[k] : m;
+        });
+      }
+
+      // Synthetic insight pool: 5 of 8 are picked randomly on each run.
+      // cls/ic are language-independent; tag/tx come from the dictionary.
+      var POOL = J.pool || [];
+      var N = J.nodes || {};
+
+      var flow = FlowKit.mount(document.getElementById('flow'), {
+        log: '#flowlog',
+        nodes: [
+          { id: 'api',     icon: '🗄', title: N.apiTitle,     sub: N.apiSub,     x: 11, y: 50 },
+          { id: 'metrics', icon: '🧮', title: N.metricsTitle, sub: N.metricsSub, x: 37, y: 50 },
+          { id: 'ai',      icon: '🧠', title: N.aiTitle,      sub: N.aiSub,      x: 63, y: 50 },
+          { id: 'report',  icon: '📡', title: N.reportTitle,  sub: N.reportSub,  x: 88, y: 50 }
+        ],
+        edges: [['api', 'metrics'], ['metrics', 'ai'], ['ai', 'report']],
+        mobileOrder: ['api', 'metrics', 'ai', 'report']
+      });
+
+      var btnRun = document.getElementById('btnRun');
+      var btnReset = document.getElementById('btnReset');
+      var feed = document.getElementById('feed');
+      var feedSum = document.getElementById('feedSum');
+      var running = false;
+
+      function shuffle(arr) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+      }
+
+      function clearOutputs() {
+        feed.innerHTML = '';
+        feedSum.style.display = 'none';
+      }
+
+      function hardReset() {
+        flow.reset();
+        clearOutputs();
+        flow.log(J.logReady, 'info');
+      }
+
+      async function run() {
+        if (running || !POOL.length) { return; }
+        running = true;
+        btnRun.disabled = true;
+        btnReset.disabled = true;
+        flow.reset();
+        clearOutputs();
+
+        flow.setNode('api', 'active');
+        flow.log(J.logNightRun, 'info');
+        await sleep(900);
+        flow.log(fmt(J.logCollected, { tasks: '4 812', people: 36, months: 6 }), 'success');
+        flow.setNode('api', 'done');
+
+        await flow.runEdge('api', 'metrics', 950);
+        flow.setNode('metrics', 'active');
+        flow.log(J.logMetrics, 'info');
+        await sleep(1100);
+        flow.log(J.logProfiles, 'success');
+        flow.setNode('metrics', 'done');
+
+        await flow.runEdge('metrics', 'ai', 950);
+        flow.setNode('ai', 'active');
+        flow.log(J.logAiSearch, 'info');
+        await sleep(1200);
+        flow.log(fmt(J.logDeviations, { count: 5 }), 'warn');
+        await sleep(800);
+        flow.setNode('ai', 'done');
+
+        await flow.runEdge('ai', 'report', 950);
+        flow.setNode('report', 'active');
+        flow.log(J.logFeed, 'info');
+
+        var picks = shuffle(POOL).slice(0, 5);
+        for (var i = 0; i < picks.length; i++) {
+          await sleep(420);
+          var s = picks[i];
+          var card = document.createElement('div');
+          card.className = 'insight ' + s.cls;
+          card.innerHTML = '<span class="i-ic">' + s.ic + '</span><div>' + s.tx + '</div><b class="i-tag">' + s.tag + '</b>';
+          feed.appendChild(card);
+          flow.log(fmt(J.logInsight, { num: i + 1, tag: s.tag, text: s.tx }),
+            s.cls === 'pos' ? 'success' : (s.cls === 'neg' ? 'warn' : 'info'));
+        }
+
+        await sleep(350);
+        flow.setNode('report', 'done');
+        feedSum.style.display = 'flex';
+        confettiBurst(document.getElementById('demoWrap'), 50);
+        flow.log(fmt(J.logDone, { anomalies: 5, solutions: 2 }), 'success');
+
+        running = false;
+        btnRun.disabled = false;
+        btnReset.disabled = false;
+      }
+
+      btnRun.addEventListener('click', run);
+      btnReset.addEventListener('click', function () {
+        if (running) { return; }
+        hardReset();
+      });
+
+      hardReset();
+      console.log('[case-02] demo page ready, lang: ' + (window.SITE_LANG || '?'));
+    })();
+  </script>
+</body>
+</html>

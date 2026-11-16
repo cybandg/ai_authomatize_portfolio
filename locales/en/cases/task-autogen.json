@@ -1,0 +1,74 @@
+{
+    "meta": {
+      "title": "Case 01 — Boilerplate Code Generation | Andrey Elfimov",
+      "description": "Interactive demo: an AI agent recognizes a boilerplate task via MCP, generates the code, and opens an MR. 2 working days → 15 minutes."
+    },
+    "hero": {
+      "badge": "Case 01 · Developer tooling",
+      "title": "Boilerplate code generation: AI agent + MCP + VS Code extension",
+      "lead": "Projects contain dozens of repetitive tasks: standard filters and widgets with a predictable structure. I built a bundle of 'VS Code extension + MCP interface + AI agent' that recognizes a boilerplate task, generates code from snippets, and opens an MR. The task path shrank from ~2 working days to 15 minutes.",
+      "m1_value": "15 min",
+      "m1_label": "instead of ~2 working days",
+      "m2_value": "5+",
+      "m2_label": "developers saving time",
+      "m3_value": "−98%",
+      "m3_label": "of routine in the standard path"
+    },
+    "demo": {
+      "btn_run": "＋ Add task",
+      "btn_reset": "↺ Reset",
+      "hint": "Press 'Add task' and watch the flow: the pipe fills up as data moves between nodes.",
+      "result_title": "🏆 Standard path completed: 15 minutes instead of ~2 working days",
+      "bar_manual": "Manually",
+      "bar_manual_value": "~2 working days",
+      "bar_auto": "AI agent + MCP",
+      "bar_auto_value": "15 minutes"
+    },
+    "info": {
+      "context_title": "🎯 Context",
+      "context_li1": "Standard filters and widgets took ~2 working days: boilerplate, tests, review",
+      "context_li2": "Developers were pulled away from complex logic to copy-paste structure",
+      "context_li3": "The tool had to live inside the familiar environment, not be an external service",
+      "solution_title": "🛠 Solution",
+      "solution_li1": "VS Code extension: generating standard filters and widgets from snippets + LLM adaptation",
+      "solution_li2": "MCP interface: the AI agent calls the extension as a tool",
+      "solution_li3": "The agent matches the task against a pattern library and opens the MR itself",
+      "effect_title": "📈 Impact",
+      "effect_li1": "~2 working days → 15 minutes per boilerplate task",
+      "effect_li2": "Consistent code style and fewer manual mistakes",
+      "effect_li3": "Developers focus on non-standard tasks",
+      "note": "The demo is schematic and playful: real task names, MRs, and metrics are replaced with synthetic ones to show the process logic, not internal project data."
+    },
+    "js": {
+      "taskAutogen": {
+        "tasks": [
+          { "t": "Tablet. 'Registries' section. Filter by GRBS code", "kind": "filter" },
+          { "t": "Phone. 'Ratings' section. 'Summary card' widget", "kind": "widget" },
+          { "t": "Tablet. 'Indicators' section. Filter by reporting period", "kind": "filter" },
+          { "t": "Phone. Dashboard. 'Execution dynamics' widget", "kind": "widget" }
+        ],
+        "nodes": {
+          "taskTitle": "Task",
+          "taskSub": "Redmine · new",
+          "agentTitle": "AI agent",
+          "agentSub": "MCP · pattern check",
+          "genTitle": "VS Code extension",
+          "genSub": "code generation",
+          "mrTitle": "MR in GitLab",
+          "mrSub": "review + tests",
+          "humanTitle": "Developer manually",
+          "humanSub": "'non-standard' branch ≈2 days"
+        },
+        "logReady": "System ready. Press 'Add task' to start the flow",
+        "logNewTask": "New task #{num}: '{title}'",
+        "logAgentReceived": "Agent received the task via the MCP interface",
+        "logMatching": "Matching against the typical pattern library (12 patterns)...",
+        "logSimilarity": "Similarity: 94% -> route A 'typical'",
+        "logRouteSkipped": "Route B 'manual' skipped: -2 working days",
+        "logSnippet": "~ snippet {snippet} -> LLM adaptation to spec",
+        "logTestsOk": "Static analysis and smoke tests: OK",
+        "logReviewers": "Reviewers assigned, pipeline green",
+        "logDone": "Done: 15 minutes instead of ~2 working days"
+      }
+    }
+  }

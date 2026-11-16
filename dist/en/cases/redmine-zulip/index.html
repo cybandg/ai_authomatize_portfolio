@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Case 03 — Redmine → Zulip: tasks inside the chat | Andrey Elfimov</title>
+  <meta name="description" content="Interactive demo of a Redmine–Zulip integration: 'raw link to a slow web UI' vs 'a task card with a bottom sheet inside the chat'.">
+  <link rel="canonical" href="https://cybandg.github.io/ai_authomatize_portfolio/en/cases/redmine-zulip/">
+  <link rel="alternate" hreflang="en" href="https://cybandg.github.io/ai_authomatize_portfolio/en/cases/redmine-zulip/">
+  <link rel="alternate" hreflang="ru" href="https://cybandg.github.io/ai_authomatize_portfolio/ru/cases/redmine-zulip/">
+  <link rel="alternate" hreflang="x-default" href="https://cybandg.github.io/ai_authomatize_portfolio/">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2338bdf8'/><text x='50' y='68' font-size='46' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23041019'>AE</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../../assets/css/main.css">
+  <link rel="stylesheet" href="../../../assets/css/site-header.css">
+</head>
+<body data-root="../../../" data-lang="en" data-langs="[&quot;en&quot;,&quot;ru&quot;]">
+
+  <main class="wrap">
+
+    <nav class="tabs">
+      <a class="tab" href="../../../en/">← Portfolio</a>
+      <a class="tab active" href="../../../en/cases/redmine-zulip/">Demo</a>
+    </nav>
+
+    <section class="case-hero">
+      <span class="badge">Case 03 · Integrations & communication</span>
+      <h1>Redmine → Zulip: the task lives where it's discussed</h1>
+      <p class="lead">The team discusses tasks in the corporate messenger, but the data lives in Redmine. That used to mean a raw link → a slow web UI → a lost discussion thread. The integration renders the task as a card right in the chat: one tap, and a bottom sheet with the full description, assignee, attachments, and comments appears in a fraction of a second — without leaving the thread.</p>
+      <div class="metrics">
+        <div class="metric"><b>0.4 s</b><span>to access task data from the chat</span></div>
+        <div class="metric"><b>5+ s</b><span>web Redmine load + context switch</span></div>
+        <div class="metric"><b>1 thread</b><span>discussion and task data together</span></div>
+      </div>
+    </section>
+
+    <section class="demo-panel" id="demoWrap">
+      <div class="demo-controls">
+        <button class="btn" id="btnCompare">▶ Show comparison</button>
+        <button class="btn btn-ghost" id="btnReset">↺ Reset</button>
+        <span class="demo-hint">Or click yourself: on the left — the raw task link, on the right — the card in the chat.</span>
+      </div>
+
+      <div class="duo">
+
+        <!-- ========== BEFORE ========== -->
+        <div class="duo-col" data-reveal>
+          <div class="duo-title bad">Before · raw link to web Redmine</div>
+          <div class="phone" id="phoneOld">
+            <div class="p-status"><span>13:34</span><span>📶 🔋 54%</span></div>
+            <div class="p-head">Orkestr · Mobile <small>#tablet-bugs</small></div>
+            <div class="chat">
+              <div class="msg">
+                <div class="msg-head"><span class="ava">PS</span><b>Pavel Streltsov</b><time>13:34</time></div>
+                <div class="bubble">
+                  <div class="quote-bar"></div>
+                  <div style="min-width:0">
+                    <div class="q-row">
+                      <span class="mention">Pavel Streltsov</span>
+                      <button class="go-link" id="oldGo">Open</button>
+                    </div>
+                    <a class="rm-raw" id="oldLink" href="https://redmine.corp/issues/285664">https://redmine.corp/issues/285664</a>
+                    <p>@Andrey Elfimov can you fix the period filter reset on the tablet within this task? Reproduces consistently</p>
+                  </div>
+                </div>
+              </div>
+              <div class="msg mine">
+                <div class="msg-head"><span class="ava">AE</span><b>Andrey Elfimov</b><time>13:41</time></div>
+                <div class="bubble solo">
+                  <p>On it, will look today. The tracker link takes forever to load, as always 🙂</p>
+                </div>
+              </div>
+              <div class="msg">
+                <div class="msg-head"><span class="ava">PS</span><b>Pavel Streltsov</b><time>13:43</time></div>
+                <div class="bubble solo">
+                  <p>Yeah… by the time it opens you've lost the thread of the discussion and have to get back into it all over again(</p>
+                </div>
+              </div>
+              <div class="tap-hint" id="hintOld">👆 click the link — the old way</div>
+            </div>
+
+            <div class="rm-overlay" id="rmOverlay">
+              <div class="time-badge bad" id="timeOld">0.0s</div>
+              <div class="rm-load" id="rmLoad">
+                <div class="spinner"></div>
+                <div class="rm-load-title">Opening the Redmine web version…</div>
+                <ul class="rm-load-log" id="rmLoadLog"></ul>
+              </div>
+              <div class="rm-page" id="rmPage" style="display:none;flex-direction:column;flex:1;min-height:0">
+                <div class="rm-browserbar">🔒 redmine.corp/issues/285664 &nbsp;⟳</div>
+                <div class="rm-body">
+                  <h1>#285664: Orkestr Mobile. Tablet. Summaries. Period filter resets after screen rotation</h1>
+                  <table class="rm-table">
+                    <tr><td>Status</td><td>Resolved</td></tr>
+                    <tr><td>Priority</td><td>Urgent</td></tr>
+                    <tr><td>Assignee</td><td>Andrey Elfimov</td></tr>
+                    <tr><td>Owner</td><td>Pavel Streltsov</td></tr>
+                  </table>
+                  <p class="rm-desc">'Summaries' section, 'By quarters' tab. When the tablet rotates, the period filter resets to 'year' and the data is recalculated incorrectly (see attachment). Reproduces on Android 14+…</p>
+                  <a href="#" onclick="return false">History (3)</a> | <a href="#" onclick="return false">Attachments (1)</a>
+                  <br>
+                  <button class="rm-back" id="rmBack">← Back to chat (and lose the thread)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="duo-note">≈5 s of loading, authentication, and context switching — every time, for every link</div>
+        </div>
+
+        <!-- ========== AFTER ========== -->
+        <div class="duo-col" data-reveal>
+          <div class="duo-title good">After · a card inside the chat</div>
+          <div class="phone" id="phoneNew">
+            <div class="p-status"><span>13:34</span><span>📶 🔋 54%</span></div>
+            <div class="p-head">Orkestr · Mobile <small>#tablet-bugs</small></div>
+            <div class="chat">
+              <div class="msg">
+                <div class="msg-head"><span class="ava">PS</span><b>Pavel Streltsov</b><time>13:34</time></div>
+                <div class="bubble">
+                  <div class="quote-bar"></div>
+                  <div style="min-width:0">
+                    <div class="q-row">
+                      <span class="mention">Pavel Streltsov</span>
+                    </div>
+                    <button class="rm-chip new" id="newChip">✅ #285664 Tablet. Summaries. Period fil…</button>
+                    <p>@Andrey Elfimov can you fix the period filter reset on the tablet within this task? Reproduces consistently</p>
+                  </div>
+                </div>
+              </div>
+              <div class="msg mine">
+                <div class="msg-head"><span class="ava">AE</span><b>Andrey Elfimov</b><time>13:41</time></div>
+                <div class="bubble solo">
+                  <p>Got it! Opened the description and the video right from the card — not a single Redmine page load 👌</p>
+                </div>
+              </div>
+              <div class="msg">
+                <div class="msg-head"><span class="ava">PS</span><b>Pavel Streltsov</b><time>13:42</time></div>
+                <div class="bubble solo">
+                  <p>Now that's convenient: statuses and attachments right in the thread, no jumping anywhere</p>
+                </div>
+              </div>
+              <div class="msg">
+                <div class="msg-head"><span class="ava">NR</span><b>Nina Raeva</b><time>13:47</time></div>
+                <div class="bubble solo">
+                  <p>+1. I stopped losing context between the chat and the tracker — the discussion and the task are finally together</p>
+                </div>
+              </div>
+              <div class="tap-hint" id="hintNew">👆 tap the task card</div>
+            </div>
+
+            <div class="sheet" id="sheet">
+              <div class="time-badge good" id="timeNew">—</div>
+              <div class="sheet-head"><button id="sheetClose" aria-label="Close">←</button> Task #285664</div>
+              <div class="sheet-body">
+                <h3>Orkestr Mobile. Tablet. Summaries. Period filter resets after screen rotation</h3>
+                <div class="badge-row">
+                  <span class="b green">✅ Resolved</span>
+                  <span class="b orange">🚩 Urgent</span>
+                  <span class="b gray">Mobile-bug</span>
+                </div>
+                <div class="badge-row">
+                  <span class="b gray">👤 Assignee: Andrey Elfimov</span>
+                  <span class="b gray">🧑💼 Owner: Pavel Streltsov</span>
+                </div>
+                <div class="s-card">
+                  <b>Description</b>
+                  <p>'Summaries' section, 'By quarters' tab. When the tablet rotates, the period filter resets to 'year' and the data is recalculated incorrectly. Reproduces on Android 14+ (see attachment).</p>
+                </div>
+                <div class="s-card">
+                  <b>Attachments</b>
+                  <div class="att"><span class="f-ic">🎬</span><span>rotation_repro_2026-11-09.mp4<small>2.2 MB · video/mp4</small></span></div>
+                </div>
+                <div class="s-card">
+                  <b>Comments</b>
+                  <div class="cm"><b>Andrey Elfimov</b><time>09.11.2026 17:21</time>
+                    <p>Status changed from 'In progress' to 'Resolved'</p>
+                  </div>
+                </div>
+                <div class="s-input"><span>📎 Add a comment</span><span>➤</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="duo-note">0.4 s — full task data without leaving the discussion</div>
+        </div>
+      </div>
+
+      <div class="compare" id="compare" data-reveal>
+        <div class="cmp bad"><span>Data access path: web Redmine</span><span class="track"><i style="--w:96%"></i></span><b>5.0 s+</b></div>
+        <div class="cmp good"><span>Bottom sheet inside the chat</span><span class="track"><i style="--w:8%"></i></span><b>0.4 s</b></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="info-grid">
+        <div class="info-card" data-reveal>
+          <h3>🎯 Context</h3>
+          <ul>
+            <li>Task discussions happened in Zulip, the data lived in Redmine</li>
+            <li>Every link = web UI/browser load, authentication, losing focus and the thread</li>
+            <li>Constant distractions to check statuses and other details</li>
+          </ul>
+        </div>
+        <div class="info-card" data-reveal>
+          <h3>🛠 Solution</h3>
+          <ul>
+            <li>A custom Dart plugin for Redmine</li>
+            <li>Flutter client: tapping the card opens a bottom sheet with details (statuses, assignee, attachments, comments)</li>
+            <li>Flutter client: a dedicated Redmine page inside the app/site, so no jumping between browser tabs and apps</li>
+          </ul>
+        </div>
+        <div class="info-card" data-reveal>
+          <h3>📈 Impact</h3>
+          <ul>
+            <li>Task data appears in 0.4 s (practically instant)</li>
+            <li>The discussion and the task context live in one thread</li>
+            <li>Statuses in the chat are always current and clear (no need to open every task separately)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note-strip">The chat and card mockups are styled after the real interfaces but don't copy them exactly; names, projects, and task numbers are synthetic. Real screenshots of the solution are available on request.</div>
+    </section>
+
+  </main>
+
+  <script type="application/json" id="i18n-data">{"common":{"brand":"Andrey Elfimov","brandSub":"AI engineer · process automation","navCases":"Cases","navExperience":"Experience","navStack":"Stack","navContact":"Contact","footerTagline":"AI engineer for business process automation","widgetTitle":"How to reach me","widgetNote":"⧉ — copy contact to clipboard · ↗ — open mail, messenger or page","copied":"Copied: ","copyTitle":"Copy","openTitle":"Open"},"redmineZulip":{"load":{"sso":"SSO authentication...","project":"Loading project settings...","render":"Rendering issue and history...","attachments":"Fetching attachments...","timerSuffix":"+ context switch"}}}</script>
+  <script src="../../../assets/js/common.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      // Localized strings: common.js exposes window.I18N from #i18n-data
+      var J = (window.I18N && window.I18N.redmineZulip) || {};
+      var L = J.load || {};
+
+      // ---------- BEFORE phone: slow web redmine ----------
+      var phoneOld = document.getElementById('phoneOld');
+      var rmOverlay = document.getElementById('rmOverlay');
+      var rmLoad = document.getElementById('rmLoad');
+      var rmLoadLog = document.getElementById('rmLoadLog');
+      var rmPage = document.getElementById('rmPage');
+      var timeOld = document.getElementById('timeOld');
+      var oldTimerId = null, oldStart = 0, oldOpen = false;
+
+      function startOldTimer() {
+        oldStart = performance.now();
+        timeOld.textContent = '0.0s';
+        oldTimerId = setInterval(function () {
+          timeOld.textContent = ((performance.now() - oldStart) / 1000).toFixed(1) + 's';
+        }, 100);
+      }
+      function stopOldTimer(suffix) {
+        if (oldTimerId) { clearInterval(oldTimerId); oldTimerId = null; }
+        timeOld.textContent = ((performance.now() - oldStart) / 1000).toFixed(1) + 's' + (suffix || '');
+      }
+      function addLoadLine(tx) {
+        var li = document.createElement('li');
+        li.textContent = tx;
+        rmLoadLog.appendChild(li);
+      }
+
+      async function openOld() {
+        if (oldOpen) { return; }
+        oldOpen = true;
+        phoneOld.classList.add('touched');
+        rmOverlay.classList.add('open');
+        rmLoad.style.display = '';
+        rmPage.style.display = 'none';      // issue hidden while loading
+        rmLoadLog.innerHTML = '';
+        startOldTimer();
+        addLoadLine('GET /issues/285664');  // technical literal, same in all locales
+        await sleep(900);  addLoadLine(L.sso);
+        await sleep(1000); addLoadLine(L.project);
+        await sleep(1000); addLoadLine(L.render);
+        await sleep(1000); addLoadLine(L.attachments);
+        await sleep(800);
+        rmLoad.style.display = 'none';      // spinner and logs disappear
+        rmPage.style.display = 'flex';      // issue page appears only after loading
+        stopOldTimer(' ' + (L.timerSuffix || ''));
+        oldOpen = false;
+      }
+
+      function closeOld() {
+        rmOverlay.classList.remove('open');
+        if (oldTimerId) { clearInterval(oldTimerId); oldTimerId = null; }
+        timeOld.textContent = '0.0s';
+        rmPage.style.display = 'none';
+        rmLoad.style.display = '';
+        rmLoadLog.innerHTML = '';
+        oldOpen = false;
+      }
+      document.getElementById('oldLink').addEventListener('click', function (e) { e.preventDefault(); openOld(); });
+      document.getElementById('oldGo').addEventListener('click', openOld);
+      document.getElementById('rmBack').addEventListener('click', closeOld);
+
+      // ---------- AFTER phone: bottom sheet ----------
+      var phoneNew = document.getElementById('phoneNew');
+      var sheet = document.getElementById('sheet');
+      var timeNew = document.getElementById('timeNew');
+      var newTimerId = null;
+
+      function openNew() {
+        phoneNew.classList.add('touched');
+        sheet.classList.add('open');
+        timeNew.textContent = '0.0s';
+        var start = performance.now();
+        if (newTimerId) { clearInterval(newTimerId); }
+        newTimerId = setInterval(function () {
+          var v = (performance.now() - start) / 1000;
+          if (v >= 0.4) { timeNew.textContent = '0.4s'; clearInterval(newTimerId); newTimerId = null; }
+          else { timeNew.textContent = v.toFixed(1) + 's'; }
+        }, 50);
+      }
+      function closeNew() {
+        sheet.classList.remove('open');
+        if (newTimerId) { clearInterval(newTimerId); newTimerId = null; }
+        timeNew.textContent = '—';
+      }
+
+      document.getElementById('newChip').addEventListener('click', openNew);
+      document.getElementById('sheetClose').addEventListener('click', closeNew);
+
+      // ---------- controls ----------
+      var comparing = false;
+      document.getElementById('btnCompare').addEventListener('click', async function () {
+        if (comparing) { return; }
+        comparing = true;
+        resetAll();
+        await sleep(250);
+        openOld();
+        await sleep(1500);
+        openNew();
+        await sleep(3800);
+        comparing = false;
+      });
+
+      function resetAll() {
+        closeOld();
+        closeNew();
+        phoneOld.classList.remove('touched');
+        phoneNew.classList.remove('touched');
+      }
+      document.getElementById('btnReset').addEventListener('click', resetAll);
+
+      console.log('[case-03] demo page ready, lang: ' + (window.SITE_LANG || '?'));
+    })();
+  </script>
+</body>
+</html>

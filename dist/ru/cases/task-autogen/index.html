@@ -5,30 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Кейс 01 — Генерация кода типовых задач | Андрей Елфимов</title>
   <meta name="description" content="Интерактивное демо: AI-агент через MCP распознаёт типовую задачу, генерирует код и открывает MR. 2 рабочих дня → 15 минут.">
+  <link rel="canonical" href="https://cybandg.github.io/ai_authomatize_portfolio/ru/cases/task-autogen/">
+  <link rel="alternate" hreflang="en" href="https://cybandg.github.io/ai_authomatize_portfolio/en/cases/task-autogen/">
+  <link rel="alternate" hreflang="ru" href="https://cybandg.github.io/ai_authomatize_portfolio/ru/cases/task-autogen/">
+  <link rel="alternate" hreflang="x-default" href="https://cybandg.github.io/ai_authomatize_portfolio/">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2338bdf8'/><text x='50' y='68' font-size='46' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23041019'>AE</text></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../assets/css/main.css">
+  <link rel="stylesheet" href="../../../assets/css/main.css">
+  <link rel="stylesheet" href="../../../assets/css/site-header.css">
 </head>
-<body data-root="../../">
+<body data-root="../../../" data-lang="ru" data-langs="[&quot;en&quot;,&quot;ru&quot;]">
 
   <main class="wrap">
 
     <nav class="tabs">
-      <a class="tab" href="../../index.html">← Портфолио</a>
-      <a class="tab active" href="index.html">Демо</a>
-      <!-- Страницы скринов для этого кейса нет → вкладка скрыта -->
+      <a class="tab" href="../../../ru/">← Портфолио</a>
+      <a class="tab active" href="../../../ru/cases/task-autogen/">Демо</a>
     </nav>
 
     <section class="case-hero">
       <span class="badge">Кейс 01 · Инструменты разработки</span>
       <h1>Генерация кода типовых задач: AI-агент + MCP + расширение VS Code</h1>
-      <p class="lead">
-        В проектах десятки однотипных задач: типовые фильтры и виджеты с предсказуемой структурой.
-        Я собрал связку «расширение VS Code + MCP-интерфейс + AI-агент», которая узнаёт типовую задачу,
-        генерирует код из сниппетов и открывает MR. Путь задачи сократился с ~2 рабочих дней до 15 минут.
-      </p>
+      <p class="lead">В проектах десятки однотипных задач: типовые фильтры и виджеты с предсказуемой структурой. Я собрал связку «расширение VS Code + MCP-интерфейс + AI-агент», которая узнаёт типовую задачу, генерирует код из сниппетов и открывает MR. Путь задачи сократился с ~2 рабочих дней до 15 минут.</p>
       <div class="metrics">
         <div class="metric"><b>15 мин</b><span>вместо ~2 раб. дней</span></div>
         <div class="metric"><b>5+</b><span>разработчиков экономят время</span></div>
@@ -90,27 +90,34 @@
 
   </main>
 
-  <script src="../../assets/js/common.js"></script>
-  <script src="../../assets/js/flowkit.js"></script>
+  <script type="application/json" id="i18n-data">{"common":{"brand":"Андрей Елфимов","brandSub":"AI-инженер · автоматизация процессов","navCases":"Кейсы","navExperience":"Опыт","navStack":"Стек","navContact":"Связаться","footerTagline":"AI-инженер по автоматизации бизнес-процессов","widgetTitle":"Как со мной связаться","widgetNote":"⧉ — скопировать контакт в буфер обмена · ↗ — открыть почту, мессенджер или страницу","copied":"Скопировано: ","copyTitle":"Скопировать","openTitle":"Открыть"},"taskAutogen":{"tasks":[{"t":"Планшет. Раздел «Реестры». Фильтр по коду ГРБС","kind":"filter"},{"t":"Смартфон. Раздел «Рейтинги». Виджет «Сводная карточка»","kind":"widget"},{"t":"Планшет. Раздел «Показатели». Фильтр по периоду отчётности","kind":"filter"},{"t":"Смартфон. Дашборд. Виджет «Динамика исполнения»","kind":"widget"}],"nodes":{"taskTitle":"Задача","taskSub":"Redmine · новая","agentTitle":"AI-агент","agentSub":"MCP · проверка паттерна","genTitle":"VS Code extension","genSub":"генерация кода","mrTitle":"MR в GitLab","mrSub":"review + тесты","humanTitle":"Разработчик вручную","humanSub":"ветка «не типовая» ≈2 дня"},"logReady":"Система готова. Нажмите «Добавить задачу», чтобы запустить поток","logNewTask":"Новая задача #{num}: «{title}»","logAgentReceived":"Агент получил задачу через MCP-интерфейс","logMatching":"Сравнение с библиотекой типовых паттернов (12 паттернов)...","logSimilarity":"Схожесть: 94% → маршрут A «типовая»","logRouteSkipped":"Маршрут B «вручную» пропущен: −2 рабочих дня","logSnippet":"~ сниппет {snippet} → LLM-адаптация под ТЗ","logTestsOk":"Статический анализ и smoke-тесты: OK","logReviewers":"Ревьюеры назначены, pipeline зелёный","logDone":"Готово: 15 минут вместо ~2 рабочих дней"}}</script>
+  <script src="../../../assets/js/common.js"></script>
+  <script src="../../../assets/js/flowkit.js"></script>
   <script>
     (function () {
       'use strict';
 
-      var TASKS = [
-        { t: 'Планшет. Раздел «Реестры». Фильтр по коду ГРБС', kind: 'filter' },
-        { t: 'Смартфон. Раздел «Рейтинги». Виджет «Сводная карточка»', kind: 'widget' },
-        { t: 'Планшет. Раздел «Показатели». Фильтр по периоду отчётности', kind: 'filter' },
-        { t: 'Смартфон. Дашборд. Виджет «Динамика исполнения»', kind: 'widget' }
-      ];
+      // Localized strings: common.js exposes window.I18N from #i18n-data
+      var J = (window.I18N && window.I18N.taskAutogen) || {};
+
+      // fmt: replace {name} placeholders in a localized string
+      function fmt(str, params) {
+        return String(str || '').replace(/\{(\w+)\}/g, function (m, k) {
+          return (params && params[k] !== undefined) ? params[k] : m;
+        });
+      }
+
+      var TASKS = J.tasks || [];
+      var N = J.nodes || {};
 
       var flow = FlowKit.mount(document.getElementById('flow'), {
         log: '#flowlog',
         nodes: [
-          { id: 'task',  icon: '📥', title: 'Задача',            sub: 'Redmine · новая',      x: 9,  y: 52 },
-          { id: 'agent', icon: '🤖', title: 'AI-агент',          sub: 'MCP · проверка паттерна', x: 31, y: 52 },
-          { id: 'gen',   icon: '🧩', title: 'VS Code extension', sub: 'генерация кода',        x: 57, y: 32 },
-          { id: 'mr',    icon: '🔀', title: 'MR в GitLab',       sub: 'review + тесты',        x: 83, y: 32 },
-          { id: 'human', icon: '🧑‍', title: 'Разработчик вручную', sub: 'ветка «не типовая» ≈2 дня', x: 57, y: 86, dim: true }
+          { id: 'task',  icon: '📥', title: N.taskTitle,  sub: N.taskSub,  x: 9,  y: 52 },
+          { id: 'agent', icon: '🤖', title: N.agentTitle, sub: N.agentSub, x: 31, y: 52 },
+          { id: 'gen',   icon: '🧩', title: N.genTitle,   sub: N.genSub,   x: 57, y: 32 },
+          { id: 'mr',    icon: '🔀', title: N.mrTitle,    sub: N.mrSub,    x: 83, y: 32 },
+          { id: 'human', icon: '🧑‍', title: N.humanTitle, sub: N.humanSub, x: 57, y: 86, dim: true }
         ],
         edges: [
           ['task', 'agent'],
@@ -141,11 +148,11 @@
       function hardReset() {
         flow.reset();
         clearOutputs();
-        flow.log('System ready. Press "Add task" to start the flow', 'info');
+        flow.log(J.logReady, 'info');
       }
 
       async function run() {
-        if (running) { return; }
+        if (running || !TASKS.length) { return; }
         running = true;
         btnRun.disabled = true;
         btnReset.disabled = true;
@@ -158,47 +165,50 @@
         flow.setNode('task', 'active');
         taskCard.innerHTML = '<span class="tc-id">#' + num + '</span>' + task.t;
         taskSlot.classList.add('show');
-        flow.log('New task #' + num + ': "' + task.t + '"', 'info');
+        flow.log(fmt(J.logNewTask, { num: num, title: task.t }), 'info');
         await sleep(750);
         flow.setNode('task', 'done');
 
         await flow.runEdge('task', 'agent', 950);
         flow.setNode('agent', 'active');
-        flow.log('Agent received the task via MCP interface', 'info');
+        flow.log(J.logAgentReceived, 'info');
         await sleep(650);
-        flow.log('Matching against typical pattern library (12 patterns)...', 'info');
+        flow.log(J.logMatching, 'info');
         await sleep(950);
-        flow.log('Similarity: 94% -> route A "typical"', 'success');
+        flow.log(J.logSimilarity, 'success');
         flow.pulseEdge('agent', 'human', 1100);
-        flow.log('Route B "manual" skipped: -2 working days', 'warn');
+        flow.log(J.logRouteSkipped, 'warn');
         await sleep(550);
         flow.setNode('agent', 'done');
 
         await flow.runEdge('agent', 'gen', 950);
         flow.setNode('gen', 'active');
         flow.log('Tool call: generate_' + task.kind + '(spec #' + num + ')...', 'code');
-        var lines = task.kind === 'filter'
-          ? ['+ lib/filters/grbs_filter.dart', '+ lib/filters/grbs_filter_test.dart', '~ snippet filter_table_v3 -> LLM adaptation to spec']
-          : ['+ lib/widgets/summary_card.dart', '+ lib/widgets/summary_card_test.dart', '~ snippet card_chart_v2 -> LLM adaptation to spec'];
-        for (var i = 0; i < lines.length; i++) {
-          await sleep(430);
-          flow.log(lines[i], 'code');
-        }
-        flow.log('Static analysis and smoke tests: OK', 'success');
+
+        // File paths are code literals; only the adaptation line is localized
+        var files = task.kind === 'filter'
+          ? ['+ lib/filters/grbs_filter.dart', '+ lib/filters/grbs_filter_test.dart']
+          : ['+ lib/widgets/summary_card.dart', '+ lib/widgets/summary_card_test.dart'];
+        var snippet = task.kind === 'filter' ? 'filter_table_v3' : 'card_chart_v2';
+
+        await sleep(430); flow.log(files[0], 'code');
+        await sleep(430); flow.log(files[1], 'code');
+        await sleep(430); flow.log(fmt(J.logSnippet, { snippet: snippet }), 'code');
+        flow.log(J.logTestsOk, 'success');
         flow.setNode('gen', 'done');
 
         await flow.runEdge('gen', 'mr', 950);
         flow.setNode('mr', 'active');
         flow.log('Opened MR !482: feat/auto-' + task.kind + '-' + num, 'info');
         await sleep(750);
-        flow.log('Reviewers assigned, pipeline green', 'success');
+        flow.log(J.logReviewers, 'success');
         flow.setNode('mr', 'done');
 
         await sleep(450);
         result.classList.add('show');
         bars.classList.add('go');
         confettiBurst(document.getElementById('demoWrap'));
-        flow.log('Done: 15 minutes instead of ~2 working days', 'success');
+        flow.log(J.logDone, 'success');
 
         running = false;
         btnRun.disabled = false;
@@ -212,7 +222,7 @@
       });
 
       hardReset();
-      console.log('[case-01] demo page ready');
+      console.log('[case-01] demo page ready, lang: ' + (window.SITE_LANG || '?'));
     })();
   </script>
 </body>

@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{meta.title}}</title>
+  <meta name="description" content="{{meta.description}}">
+  <link rel="canonical" href="{{canonical}}">
+{{hreflang}}
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2338bdf8'/><text x='50' y='68' font-size='46' font-family='Arial' font-weight='bold' text-anchor='middle' fill='%23041019'>AE</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{root}}assets/css/main.css">
+  <link rel="stylesheet" href="{{root}}assets/css/site-header.css">
+</head>
+<body data-root="{{root}}" data-lang="{{lang}}" data-langs="{{langs}}">
+
+  <main class="wrap">
+
+    <nav class="tabs">
+      <a class="tab" href="{{page:index}}">{{nav.back}}</a>
+      <a class="tab active" href="{{page:cases/task-autogen}}">{{nav.demo}}</a>
+    </nav>
+
+    <section class="case-hero">
+      <span class="badge">{{hero.badge}}</span>
+      <h1>{{hero.title}}</h1>
+      <p class="lead">{{hero.lead}}</p>
+      <div class="metrics">
+        <div class="metric"><b>{{hero.m1_value}}</b><span>{{hero.m1_label}}</span></div>
+        <div class="metric"><b>{{hero.m2_value}}</b><span>{{hero.m2_label}}</span></div>
+        <div class="metric"><b>{{hero.m3_value}}</b><span>{{hero.m3_label}}</span></div>
+      </div>
+    </section>
+
+    <section class="demo-panel" id="demoWrap">
+      <div class="demo-controls">
+        <button class="btn" id="btnRun">{{demo.btn_run}}</button>
+        <button class="btn btn-ghost" id="btnReset">{{demo.btn_reset}}</button>
+        <span class="demo-hint">{{demo.hint}}</span>
+      </div>
+
+      <div class="task-slot" id="taskSlot"><div class="task-card" id="taskCard"></div></div>
+
+      <div id="flow"></div>
+
+      <div class="result-card" id="result">
+        <h4>{{demo.result_title}}</h4>
+        <div class="bars" id="bars">
+          <div class="bar manual"><span>{{demo.bar_manual}}</span><span class="track"><i></i></span><b>{{demo.bar_manual_value}}</b></div>
+          <div class="bar auto"><span>{{demo.bar_auto}}</span><span class="track"><i></i></span><b>{{demo.bar_auto_value}}</b></div>
+        </div>
+      </div>
+
+      <div class="flowlog" id="flowlog"></div>
+    </section>
+
+    <section class="section">
+      <div class="info-grid">
+        <div class="info-card" data-reveal>
+          <h3>{{info.context_title}}</h3>
+          <ul>
+            <li>{{info.context_li1}}</li>
+            <li>{{info.context_li2}}</li>
+            <li>{{info.context_li3}}</li>
+          </ul>
+        </div>
+        <div class="info-card" data-reveal>
+          <h3>{{info.solution_title}}</h3>
+          <ul>
+            <li>{{info.solution_li1}}</li>
+            <li>{{info.solution_li2}}</li>
+            <li>{{info.solution_li3}}</li>
+          </ul>
+        </div>
+        <div class="info-card" data-reveal>
+          <h3>{{info.effect_title}}</h3>
+          <ul>
+            <li>{{info.effect_li1}}</li>
+            <li>{{info.effect_li2}}</li>
+            <li>{{info.effect_li3}}</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note-strip">{{info.note}}</div>
+    </section>
+
+  </main>
+
+  <script type="application/json" id="i18n-data">{{i18n}}</script>
+  <script src="{{root}}assets/js/common.js"></script>
+  <script src="{{root}}assets/js/flowkit.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      // Localized strings: common.js exposes window.I18N from #i18n-data
+      var J = (window.I18N && window.I18N.taskAutogen) || {};
+
+      // fmt: replace {name} placeholders in a localized string
+      function fmt(str, params) {
+        return String(str || '').replace(/\{(\w+)\}/g, function (m, k) {
+          return (params && params[k] !== undefined) ? params[k] : m;
+        });
+      }
+
+      var TASKS = J.tasks || [];
+      var N = J.nodes || {};
+
+      var flow = FlowKit.mount(document.getElementById('flow'), {
+        log: '#flowlog',
+        nodes: [
+          { id: 'task',  icon: '📥', title: N.taskTitle,  sub: N.taskSub,  x: 9,  y: 52 },
+          { id: 'agent', icon: '🤖', title: N.agentTitle, sub: N.agentSub, x: 31, y: 52 },
+          { id: 'gen',   icon: '🧩', title: N.genTitle,   sub: N.genSub,   x: 57, y: 32 },
+          { id: 'mr',    icon: '🔀', title: N.mrTitle,    sub: N.mrSub,    x: 83, y: 32 },
+          { id: 'human', icon: '🧑‍', title: N.humanTitle, sub: N.humanSub, x: 57, y: 86, dim: true }
+        ],
+        edges: [
+          ['task', 'agent'],
+          ['agent', 'gen'],
+          ['gen', 'mr'],
+          ['agent', 'human', { dashed: true }]
+        ],
+        // vertical mode: diamond shape so the routing is readable on phones
+        mobileRows: [['task'], ['agent'], ['gen', 'human'], ['mr']],
+        mobileOrder: ['task', 'agent', 'gen', 'human', 'mr']
+      });
+
+      var btnRun = document.getElementById('btnRun');
+      var btnReset = document.getElementById('btnReset');
+      var taskSlot = document.getElementById('taskSlot');
+      var taskCard = document.getElementById('taskCard');
+      var result = document.getElementById('result');
+      var bars = document.getElementById('bars');
+      var running = false;
+
+      function clearOutputs() {
+        taskSlot.classList.remove('show');
+        taskCard.innerHTML = '';
+        result.classList.remove('show');
+        bars.classList.remove('go');
+      }
+
+      function hardReset() {
+        flow.reset();
+        clearOutputs();
+        flow.log(J.logReady, 'info');
+      }
+
+      async function run() {
+        if (running || !TASKS.length) { return; }
+        running = true;
+        btnRun.disabled = true;
+        btnReset.disabled = true;
+        flow.reset();
+        clearOutputs();
+
+        var task = TASKS[Math.floor(Math.random() * TASKS.length)];
+        var num = Math.floor(Math.random() * 900) * 1000 + Math.floor(Math.random() * 900);
+
+        flow.setNode('task', 'active');
+        taskCard.innerHTML = '<span class="tc-id">#' + num + '</span>' + task.t;
+        taskSlot.classList.add('show');
+        flow.log(fmt(J.logNewTask, { num: num, title: task.t }), 'info');
+        await sleep(750);
+        flow.setNode('task', 'done');
+
+        await flow.runEdge('task', 'agent', 950);
+        flow.setNode('agent', 'active');
+        flow.log(J.logAgentReceived, 'info');
+        await sleep(650);
+        flow.log(J.logMatching, 'info');
+        await sleep(950);
+        flow.log(J.logSimilarity, 'success');
+        flow.pulseEdge('agent', 'human', 1100);
+        flow.log(J.logRouteSkipped, 'warn');
+        await sleep(550);
+        flow.setNode('agent', 'done');
+
+        await flow.runEdge('agent', 'gen', 950);
+        flow.setNode('gen', 'active');
+        flow.log('Tool call: generate_' + task.kind + '(spec #' + num + ')...', 'code');
+
+        // File paths are code literals; only the adaptation line is localized
+        var files = task.kind === 'filter'
+          ? ['+ lib/filters/grbs_filter.dart', '+ lib/filters/grbs_filter_test.dart']
+          : ['+ lib/widgets/summary_card.dart', '+ lib/widgets/summary_card_test.dart'];
+        var snippet = task.kind === 'filter' ? 'filter_table_v3' : 'card_chart_v2';
+
+        await sleep(430); flow.log(files[0], 'code');
+        await sleep(430); flow.log(files[1], 'code');
+        await sleep(430); flow.log(fmt(J.logSnippet, { snippet: snippet }), 'code');
+        flow.log(J.logTestsOk, 'success');
+        flow.setNode('gen', 'done');
+
+        await flow.runEdge('gen', 'mr', 950);
+        flow.setNode('mr', 'active');
+        flow.log('Opened MR !482: feat/auto-' + task.kind + '-' + num, 'info');
+        await sleep(750);
+        flow.log(J.logReviewers, 'success');
+        flow.setNode('mr', 'done');
+
+        await sleep(450);
+        result.classList.add('show');
+        bars.classList.add('go');
+        confettiBurst(document.getElementById('demoWrap'));
+        flow.log(J.logDone, 'success');
+
+        running = false;
+        btnRun.disabled = false;
+        btnReset.disabled = false;
+      }
+
+      btnRun.addEventListener('click', run);
+      btnReset.addEventListener('click', function () {
+        if (running) { return; }
+        hardReset();
+      });
+
+      hardReset();
+      console.log('[case-01] demo page ready, lang: ' + (window.SITE_LANG || '?'));
+    })();
+  </script>
+</body>
+</html>
