@@ -18,17 +18,17 @@
   // --- contacts config: single source of truth for the whole site ---
   var CONTACTS = [
     {
-      id: 'email', icon: '✉️', label: 'Email  ',
+      id: 'email', icon: '✉️', label: 'Email\n',
       value: 'elfimov.engineer@gmail.com',
       href: 'mailto:elfimov.engineer@gmail.com'
     },
     {
-      id: 'tg', icon: '📨', label: 'Telegram  ',
+      id: 'tg', icon: '📨', label: 'Telegram\n',
       value: '@CybandG_16',
       href: 'https://t.me/CybandG_16'
     },
     {
-      id: 'github', icon: '📦', label: 'GitHub  ',
+      id: 'github', icon: '📦', label: 'GitHub\n',
       value: 'CybandG',
       href: 'https://github.com/CybandG'
     }
