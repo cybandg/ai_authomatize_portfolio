@@ -19,8 +19,8 @@
   var CONTACTS = [
     {
       id: 'email', icon: '✉️', label: 'Email',
-      value: 'eandrey813@gmail.com',
-      href: 'mailto:eandrey813@gmail.com'
+      value: 'elfimov.engineer@gmail.com',
+      href: 'mailto:elfimov.engineer@gmail.com'
     },
     {
       id: 'tg', icon: '📨', label: 'Telegram',
